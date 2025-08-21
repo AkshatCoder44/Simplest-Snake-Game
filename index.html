@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <body style="margin:0">
+    <canvas id="c" width="200" height="200" style="background:#000;"></canvas>
+    <script>
+      let c = document.getElementById("c");
+      let ctx = c.getContext("2d");
+      let x = 100, y = 100, dx = 10, dy = 0;
+      let snake = [{x: x, y: y}];
+
+      document.onkeydown = e => {
+        if (e.key == "ArrowUp")    { dx = 0; dy = -10; }
+        if (e.key == "ArrowDown")  { dx = 0; dy = 10; }
+        if (e.key == "ArrowLeft")  { dx = -10; dy = 0; }
+        if (e.key == "ArrowRight") { dx = 10; dy = 0; }
+      };
+
+      setInterval(() => {
+        x += dx; y += dy;
+        snake.unshift({x, y});
+        if (snake.length > 5) snake.pop(); // keep length short
+
+        ctx.fillStyle = "black";
+        ctx.fillRect(0, 0, 200, 200);
+        ctx.fillStyle = "lime";
+        for (let s of snake) {
+          ctx.fillRect(s.x, s.y, 10, 10);
+        }
+      }, 100);
+    </script>
+  </body>
+</html>
